@@ -4,24 +4,56 @@
 **Base Guide:** `general/html-plan/` (Formal Plan A4 Style Guide)  
 **Status:** Active
 
-## Overrides
+## Brand Identity
 
-- **Cover logos:** MOC + PMC (ACE) + CG + NRS + Samaya
-- **Fonts:** Montserrat (headings) + Inter (body) + Menlo (metadata) + IBM Plex Sans Arabic
-- **Colour palette:** Navy `#0F172A` · Sky `#0284C7` · Green `#16A34A` · Red `#B91C1C`
-- **Page model:** A4 portrait, 210×297mm, 12mm/16mm padding
-- **Density system:** `.compact` / `.tight` modifiers for dense pages
+| Token | Value | Usage |
+|-------|-------|-------|
+| Primary Navy | `#0F172A` | Headings, table headers, cover background |
+| Sky Blue | `#0284C7` | Section accent bars, RACI-A |
+| Green | `#16A34A` | Pass/closure badges, cover keyline |
+| Red | `#B91C1C` | Critical badges, CODE C |
+| Body text | `#1E293B` | Paragraphs |
+| Muted text | `#64748B` | Captions, metadata |
+| Border | `#E2E8F0` | Table grids, hairlines |
 
-## Reference Files
+## Typography
 
-- `Samaya-Formal-Plan-A4-Style-Guide.md` — the base guide used for all Aseer submittal plans
-- `Engineering-Deck-HTML-Style-Guide.md` — used for DMP/BEP/Risk decks
+| Role | Font | Weight |
+|------|------|--------|
+| Headings | Montserrat | 600–900 |
+| Body | Inter | 400–800 |
+| Metadata | Menlo / Monaco | monospace |
+| Arabic | IBM Plex Sans Arabic | 500–600 |
+
+## Page Model
+
+- **Format:** A4 portrait (210×297mm)
+- **Padding:** 12mm top/bottom · 16mm left/right
+- **Cover:** Full-bleed navy, white text, green keyline
+- **Footer:** Doc ref · Section · PAGE N / TOTAL
 
 ## Logos
 
-Referenced from `../../assets/logos/`:
-- `samaya-logo-trans.png`
-- `moc-logo.png`
-- `cg-logo-trans.png`
-- `pmc-logo-trans.png`
-- `nrs-logo-trans.png`
+| Logo | File | Use |
+|------|------|-----|
+| Samaya | `samaya-logo-trans.png` | Cover (white via filter) |
+| MOC | `moc-logo.png` | Cover party row |
+| CG | `cg-logo-trans.png` | Cover party row |
+| PMC (ACE) | `pmc-logo-trans.png` | Cover party row |
+| NRS | `nrs-logo-trans.png` | Cover party row |
+
+## Density System
+
+| Class | Effect |
+|-------|--------|
+| `.compact` | Reduced paddings, smaller h2 |
+| `.tight` | Strongest squeeze for dense tables |
+| `.compact .tight` | Stack both for register pages |
+
+## Hard Rules
+
+- A4 portrait only — never landscape
+- `2px` border-radius max
+- No gradients, no shadows on content
+- Every claim source-verifiable
+- Sign-off tables use real names with `Eng.` prefix
