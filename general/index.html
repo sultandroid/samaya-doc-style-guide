@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Engineering Document Template — Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     COVER PAGE
+     ============================================================ -->
+<div class="cover page">
+
+    <!-- 5-party logo row -->
+    <div class="logo-row">
+        <div class="logo-cell">
+            <div class="who">Client</div>
+            <div class="name">MoC KSA</div>
+            <div class="name-ar">وزارة الثقافة</div>
+        </div>
+        <div class="logo-cell">
+            <div class="who">PMC</div>
+            <div class="name">ACE</div>
+            <div class="name-ar">إيس للإدارة</div>
+        </div>
+        <div class="logo-cell">
+            <div class="who">Consultant</div>
+            <div class="name">CG</div>
+            <div class="name-ar">المجموعة الاستشارية</div>
+        </div>
+        <div class="logo-cell">
+            <div class="who">Design</div>
+            <div class="name">NRS</div>
+            <div class="name-ar">نرس للتصميم</div>
+        </div>
+        <div class="logo-cell">
+            <div class="who">Main Contractor</div>
+            <div class="name">Samaya</div>
+            <div class="name-ar">سمایا للاستثمار التقني</div>
+        </div>
+    </div>
+
+    <!-- Title block -->
+    <div class="cover-title-block">
+        <h1 style="border:none; font-size:1.1rem; margin-bottom:4px;">Design Management Plan</h1>
+        <div class="title-ar">خطة إدارة التصميم</div>
+        <div class="cover-subtitle">Aseer Museum · DMP Rev C03 &mdash; NRS Lead</div>
+        <div class="sub-ar">متحف عسير &mdash; الإصدار C03 &mdash; قائد التصميم نرس</div>
+    </div>
+
+    <!-- Document Control block -->
+    <div class="dc-block">
+        <div class="head">Document Control Block &middot; <span class="ar-label">جدول ضبط الوثائق</span></div>
+        <div class="k">Document No.</div><div><b>ASR-SAM-DMP-001</b></div>
+        <div class="k">Revision</div><div><b>C03</b> &middot; third revision</div>
+        <div class="k">Status</div><div><span class="status-issued">ISSUED</span> &middot; for Client / PMC review</div>
+        <div class="k">Issue Date</div><div><b>2026-05-14</b></div>
+        <div class="k">Reply By</div><div><b>2026-05-28</b></div>
+        <div class="k">Originator</div><div><b>Samaya BIM Unit</b></div>
+        <div class="k">Reviewer</div><div><b>Technical Director</b></div>
+        <div class="k">Approver</div><div><b>Project Manager</b></div>
+        <div class="k">Authority</div><div><b>MoC / PMC / CG</b></div>
+    </div>
+
+    <!-- Footer placeholder (cover only) -->
+    <div style="margin-top:auto; padding-top:6mm; font-size:0.42rem; color:var(--text-muted); text-align:center;">
+        <span class="menlo">CONFIDENTIAL &middot; FOR AUTHORISED REVIEWERS ONLY</span>
+    </div>
+</div>
+
+<!-- ============================================================
+     TABLE OF CONTENTS
+     ============================================================ -->
+<div class="toc page">
+    <div class="toc-title">
+        Table of Contents &middot; <span class="ar-label">فهرس المحتويات</span>
+    </div>
+
+    <div class="toc-grid">
+
+        <!-- Part A -->
+        <div class="toc-part">
+            <div class="toc-part-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span class="part-label">Part A &mdash; Governance</span>
+                <span class="part-hint">&middot; 2 sections &middot; pp. 3&ndash;4</span>
+            </div>
+            <ul class="toc-list">
+                <li><a href="#sec1"><span class="toc-num">1</span><span class="toc-text">Document Control</span><span class="toc-dots"></span><span class="toc-page">3</span></a></li>
+                <li><a href="#sec2"><span class="toc-num">2</span><span class="toc-text">Project Overview &amp; Scope</span><span class="toc-dots"></span><span class="toc-page">4</span></a></li>
+            </ul>
+        </div>
+
+        <!-- Part B -->
+        <div class="toc-part">
+            <div class="toc-part-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                <span class="part-label">Part B &mdash; Workflow</span>
+                <span class="part-hint">&middot; 1 section &middot; p. 5</span>
+            </div>
+            <ul class="toc-list">
+                <li><a href="#sec3"><span class="toc-num">3</span><span class="toc-text">Design Management Process</span><span class="toc-dots"></span><span class="toc-page">5</span></a></li>
+            </ul>
+        </div>
+
+        <!-- Part C -->
+        <div class="toc-part">
+            <div class="toc-part-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <span class="part-label">Part C &mdash; Risk &amp; Compliance</span>
+                <span class="part-hint">&middot; 1 section &middot; p. 7</span>
+            </div>
+            <ul class="toc-list">
+                <li><a href="#sec4"><span class="toc-num">4</span><span class="toc-text">Risk Register</span><span class="toc-dots"></span><span class="toc-page">7</span></a></li>
+            </ul>
+        </div>
+
+        <!-- Part D -->
+        <div class="toc-part">
+            <div class="toc-part-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                <span class="part-label">Part D &mdash; Deliverables &amp; Closure</span>
+                <span class="part-hint">&middot; 2 sections &middot; pp. 8&ndash;9</span>
+            </div>
+            <ul class="toc-list">
+                <li><a href="#sec5"><span class="toc-num">5</span><span class="toc-text">Deliverables &amp; KPIs</span><span class="toc-dots"></span><span class="toc-page">8</span></a></li>
+                <li><a href="#sec6"><span class="toc-num">6</span><span class="toc-text">Appendices</span><span class="toc-dots"></span><span class="toc-page">9</span></a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div style="margin-top:6mm; padding-top:3mm; border-top:1px solid var(--border); font-size:0.42rem; color:var(--text-muted); text-align:center;">
+        <span class="menlo">Total pages: 9 &middot; Document: ASR-SAM-DMP-001 &middot; Rev C03</span>
+    </div>
+</div>
+
+<!-- ============================================================
+     SECTION 1 — DOCUMENT CONTROL
+     ============================================================ -->
+<section id="sec1" class="page">
+
+    <div class="h2-row">
+        <div class="h2-bar"></div>
+        <h2 style="border:none; padding:0;">1. Document Control</h2>
+        <span class="h2-ar">ضبط الوثائق</span>
+        <span class="h2-chip" title="Comments addressed per Sec 1.4 Disposition Matrix">1.4 &middot; 8 &middot; A4</span>
+    </div>
+
+    <p style="font-size:0.55rem; color:var(--text-muted); margin-bottom:8px;">
+        Revision log, change history, and formal approval chain for this document.
+        Live register on Aconex CDE supersedes any static snapshot.
+    </p>
+
+    <table>
+        <caption>Revision Log &middot; <span class="ar-label">سجل المراجعات</span></caption>
+        <thead>
+            <tr>
+                <th>Rev</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Author</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="menlo">A01</td>
+                <td class="menlo">2026-04-10</td>
+                <td>First draft for internal review</td>
+                <td>Samaya BIM Unit</td>
+                <td><span class="badge badge-neutral">&ndash; Draft</span></td>
+            </tr>
+            <tr>
+                <td class="menlo">B02</td>
+                <td class="menlo">2026-04-28</td>
+                <td>PMC comments incorporated (Sec 3.7, 11.4)</td>
+                <td>Samaya BIM Unit</td>
+                <td><span class="badge badge-partial">&#9679; Review</span></td>
+            </tr>
+            <tr class="severity-closed">
+                <td class="menlo">C03</td>
+                <td class="menlo">2026-05-14</td>
+                <td>Final issue for Client / Authority submission</td>
+                <td>Samaya BIM Unit</td>
+                <td><span class="badge badge-pass">&#10003; ISSUED</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note">
+        <div class="note-title">Distribution List &middot; <span class="ar-label">قائمة التوزيع</span></div>
+        MoC (1 copy) &middot; PMC-ACE (2 copies) &middot; CG (1 copy) &middot; NRS (1 copy) &middot; Samaya Project File &middot; Aconex CDE
+    </div>
+
+    <div class="pg-footer">
+        <span class="dc">ASR-SAM-DMP-001 &middot; Rev C03 &middot; ISSUED &middot; 2026-05-14</span>
+        <span class="ctx">Sec 1 &middot; Document Control</span>
+        <span class="pg-num">p. 03</span>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 2 — PROJECT OVERVIEW
+     ============================================================ -->
+<section id="sec2" class="page">
+
+    <div class="h2-row">
+        <div class="h2-bar" style="background:var(--secondary);"></div>
+        <h2 style="border:none; padding:0;">2. Project Overview &amp; Scope</h2>
+        <span class="h2-ar">نظرة عامة على المشروع والنطاق</span>
+        <span class="h2-chip">1.4 &middot; 12 &middot; B1</span>
+    </div>
+
+    <p style="font-size:0.55rem; color:var(--text-muted); margin-bottom:8px;">
+        High-level scope declaration, privity map, and three-axis traceability baseline.
+        All counts shown as &ge;N are at-least floor commitments based on current register snapshot.
+    </p>
+
+    <!-- Snapshot strip -->
+    <div class="banner">
+        <b class="banner-title">2.0 Project Snapshot</b>
+        <span class="banner-hint">at-a-glance summary &middot; live registers govern</span>
+    </div>
+    <div class="snapshot">
+        <div class="card">
+            <div class="card-label">TOTAL</div>
+            <div class="card-num">235</div>
+            <div class="card-hint">deliverables</div>
+        </div>
+        <div class="card pass">
+            <div class="card-label">CLOSED</div>
+            <div class="card-num">142</div>
+            <div class="card-hint">approved</div>
+        </div>
+        <div class="card warn">
+            <div class="card-label">IN REVIEW</div>
+            <div class="card-num">68</div>
+            <div class="card-hint">with PMC</div>
+        </div>
+        <div class="card fail">
+            <div class="card-label">CRITICAL</div>
+            <div class="card-num">4</div>
+            <div class="card-hint">P1 open</div>
+        </div>
+        <div class="card info">
+            <div class="card-label">DISCIPLINES</div>
+            <div class="card-num">11</div>
+            <div class="card-hint">active</div>
+        </div>
+    </div>
+
+    <!-- Engineering spec strip -->
+    <div class="banner">
+        <b class="banner-title">2.1 Scope Baseline</b>
+        <span class="banner-hint">SoW &middot; ER &middot; BoQ cross-refs</span>
+    </div>
+    <div class="eng-strip">
+        <div class="strip-head">Scope Traceability &mdash; Three-Axis Reference</div>
+        <div class="strip-grid">
+            <span class="tag">SoW Ref</span>
+            <span><span class="val">SoW &sect;6.20 &middot; &sect;7.3 &middot; &sect;12.1</span> &mdash; Interior fit-out, exhibition casework, FLS coordination.</span>
+            <span class="tag">ER Ref</span>
+            <span><span class="val">ER-2025-RevB &middot; Appendix C</span> &mdash; Material standards, tolerance schedule, mock-up protocol.</span>
+            <span class="tag">BoQ Ref</span>
+            <span><span class="val">BoQ &sect;301 &middot; &sect;405 &middot; &sect;712</span> &mdash; Scope traceability only; no unit rates disclosed.</span>
+            <span class="tag">CDE</span>
+            <span><span class="val">Aconex Project 8847 &middot; Doc Register Rev 14</span> &mdash; live register supersedes static counts.</span>
+        </div>
+    </div>
+
+    <div class="xref">&rarr; Sec 3.4 VE Lifecycle &middot; Sec 11 RIBA 4-A</div>
+
+    <div class="pg-footer">
+        <span class="dc">ASR-SAM-DMP-001 &middot; Rev C03 &middot; ISSUED &middot; 2026-05-14</span>
+        <span class="ctx">Sec 2 &middot; Project Overview</span>
+        <span class="pg-num">p. 04</span>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3 — DESIGN MANAGEMENT PROCESS
+     ============================================================ -->
+<section id="sec3" class="page">
+
+    <div class="h2-row">
+        <div class="h2-bar" style="background:var(--secondary);"></div>
+        <h2 style="border:none; padding:0;">3. Design Management Process</h2>
+        <span class="h2-ar">عملية إدارة التصميم</span>
+        <span class="h2-chip">1.4 &middot; 22 &middot; C5</span>
+    </div>
+
+    <p style="font-size:0.55rem; color:var(--text-muted); margin-bottom:8px;">
+        End-to-end lifecycle from brief reception to final handover. All gates require formal sign-off.
+        Reject paths return to the designated revision step.
+    </p>
+
+    <!-- Tier flowchart -->
+    <div class="banner">
+        <b class="banner-title">3.1 Design Lifecycle</b>
+        <span class="banner-hint">6 steps &middot; brief &rarr; handover &middot; reject loop on Gate 4</span>
+    </div>
+    <div class="flowchart">
+        <div class="nodes">
+            <div class="node">
+                <div style="display:flex; align-items:baseline; gap:4px;">
+                    <span class="node-num">01</span>
+                    <span class="node-title">Brief</span>
+                </div>
+                <div class="node-body">Receive SoW + ER + <b>BoQ &sect;</b> baseline.</div>
+            </div>
+            <div class="arrow">&rarr;</div>
+            <div class="node">
+                <div style="display:flex; align-items:baseline; gap:4px;">
+                    <span class="node-num">02</span>
+                    <span class="node-title">Concept</span>
+                </div>
+                <div class="node-body">RIBA 2 &middot; 3 concepts &middot; <b>material palette</b>.</div>
+            </div>
+            <div class="arrow">&rarr;</div>
+            <div class="node">
+                <div style="display:flex; align-items:baseline; gap:4px;">
+                    <span class="node-num">03</span>
+                    <span class="node-title">SD</span>
+                </div>
+                <div class="node-body">RIBA 3 &middot; spatial model &middot; <b>clash check</b>.</div>
+            </div>
+            <div class="arrow">&rarr;</div>
+            <div class="node">
+                <div style="display:flex; align-items:baseline; gap:4px;">
+                    <span class="node-num">04</span>
+                    <span class="node-title">DD Gate</span>
+                    <span class="node-badge">DEC</span>
+                </div>
+                <div class="node-body">PMC / CG review &middot; <b>pass / fail</b> evaluation.</div>
+            </div>
+            <div class="arrow">&rarr;</div>
+            <div class="node">
+                <div style="display:flex; align-items:baseline; gap:4px;">
+                    <span class="node-num">05</span>
+                    <span class="node-title">CD</span>
+                </div>
+                <div class="node-body">RIBA 4 &middot; shop drawings &middot; <b>FAT plan</b>.</div>
+            </div>
+            <div class="arrow">&rarr;</div>
+            <div class="node terminal">
+                <div style="display:flex; align-items:baseline; gap:4px;">
+                    <span class="node-num">06</span>
+                    <span class="node-title">Handover</span>
+                </div>
+                <div class="node-body">Closed &middot; <b style="color:#15803D;">CLOSED</b> &middot; O&amp;M included.</div>
+            </div>
+        </div>
+        <!-- Reject loop: step 04 back to step 03 -->
+        <div class="reject-loop">
+            <div class="rj-arrow" style="left:35.7%; transform:translateX(-50%);">&uarr;</div>
+            <div class="rj-line" style="left:35.7%; right:50%;"></div>
+            <div class="rj-label" style="left:42.85%; transform:translateX(-50%);">Reject &middot; revise (back to step 03)</div>
+        </div>
+    </div>
+
+    <!-- Engineering spec strip: Gate criteria -->
+    <div class="banner">
+        <b class="banner-title">3.2 Gate Criteria</b>
+        <span class="banner-hint">DD Gate (04) &middot; mandatory checkpoints</span>
+    </div>
+    <div class="eng-strip">
+        <div class="strip-head">Decision Gate 04 &mdash; Design Development Review</div>
+        <div class="strip-grid">
+            <span class="tag">G4.1</span>
+            <span><span class="val">Spatial model approved</span> &mdash; no clash reports open (Navisworks &sect;8.2).</span>
+            <span class="tag">G4.2</span>
+            <span><span class="val">Material samples signed</span> &mdash; physical mock-up &ge;80% match to ER Appendix C.</span>
+            <span class="tag">G4.3</span>
+            <span><span class="val">Authority NOC received</span> &mdash; FLS / ITCA / Building Dept (Sec 13.4&ndash;13.7).</span>
+            <span class="tag">G4.4</span>
+            <span><span class="val">Cost check within &plusmn;5%</span> &mdash; of BoQ &sect;305 allowance; VE log updated.</span>
+        </div>
+    </div>
+
+    <div class="xref">&rarr; Sec 4 Risk Register &middot; Sec 13 Authority Submissions</div>
+
+    <div class="pg-footer">
+        <span class="dc">ASR-SAM-DMP-001 &middot; Rev C03 &middot; ISSUED &middot; 2026-05-14</span>
+        <span class="ctx">Sec 3 &middot; Design Process</span>
+        <span class="pg-num">p. 05</span>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4 — RISK REGISTER
+     ============================================================ -->
+<section id="sec4" class="page">
+
+    <div class="h2-row">
+        <div class="h2-bar"></div>
+        <h2 style="border:none; padding:0;">4. Risk Register</h2>
+        <span class="h2-ar">سجل المخاطر</span>
+        <span class="h2-chip">1.4 &middot; 18 &middot; D2</span>
+    </div>
+
+    <p style="font-size:0.55rem; color:var(--text-muted); margin-bottom:8px;">
+        Active risk items tracked by severity. Counts shown as &ge;N are floor commitments.
+        Heat-map reconciliation at Sec 14.7.
+    </p>
+
+    <!-- Risk snapshot -->
+    <div class="snapshot">
+        <div class="card">
+            <div class="card-label">TOTAL</div>
+            <div class="card-num">47</div>
+            <div class="card-hint">active risks</div>
+        </div>
+        <div class="card fail">
+            <div class="card-label">P1 CRITICAL</div>
+            <div class="card-num">4</div>
+            <div class="card-hint">immediate action</div>
+        </div>
+        <div class="card warn">
+            <div class="card-label">P2 HIGH</div>
+            <div class="card-num">12</div>
+            <div class="card-hint">weekly review</div>
+        </div>
+        <div class="card info">
+            <div class="card-label">P3 LOW</div>
+            <div class="card-num">31</div>
+            <div class="card-hint">monthly review</div>
+        </div>
+        <div class="card pass">
+            <div class="card-label">CLOSED</div>
+            <div class="card-num">19</div>
+            <div class="card-hint">last 30 days</div>
+        </div>
+    </div>
+
+    <!-- Critical alert strip -->
+    <div class="eng-strip critical">
+        <div class="strip-head">&#9888; Critical &mdash; Blockwork Interface at Gallery 3</div>
+        <div style="font-size:0.48rem; color:var(--text-muted); line-height:1.45;">
+            Structural blockwork specification (M-Block 200mm) conflicts with exhibition
+            services routing at Grid C&ndash;D / Level +4.20m. <b style="color:var(--text-main);">Action:</b>
+            <b style="color:var(--fail);">Issue RFI-2847 to CG by 2026-05-16.</b> Back-stop date: 2026-05-20.
+        </div>
+    </div>
+
+    <!-- Risk table with severity stripes, badges, count bars -->
+    <table>
+        <caption>Risk Register Summary &middot; <span class="ar-label">ملخص سجل المخاطر</span></caption>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Risk Item</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th style="width:90px;">Impact</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Phase banner -->
+            <tr class="phase-banner">
+                <td colspan="5">
+                    <span style="color:var(--text-muted); margin-right:6px;">A</span>
+                    Technical / Design
+                    <span class="phase-hint">&middot; D0 &rarr; D14 &middot; 3 items</span>
+                </td>
+            </tr>
+            <tr class="severity-critical">
+                <td class="menlo">R-041</td>
+                <td>Blockwork-services clash at G3</td>
+                <td class="menlo">ARCH / MEP</td>
+                <td><span class="badge badge-fail">&#10007; OPEN</span></td>
+                <td><div class="count-bar"><div class="track"><div class="fill" style="width:95%;"></div></div><span class="num">95</span></div></td>
+            </tr>
+            <tr class="severity-high">
+                <td class="menlo">R-038</td>
+                <td>Acoustic ceiling substrate availability</td>
+                <td class="menlo">MAT / LOG</td>
+                <td><span class="badge badge-partial">&#9679; REVIEW</span></td>
+                <td><div class="count-bar"><div class="track"><div class="fill" style="width:72%;"></div></div><span class="num">72</span></div></td>
+            </tr>
+            <tr class="severity-low">
+                <td class="menlo">R-015</td>
+                <td>Wayfinding icon sizing standard</td>
+                <td class="menlo">GFX / SIGN</td>
+                <td><span class="badge badge-neutral">&ndash; WATCH</span></td>
+                <td><div class="count-bar"><div class="track"><div class="fill" style="width:28%;"></div></div><span class="num">28</span></div></td>
+            </tr>
+            <!-- Phase banner -->
+            <tr class="phase-banner">
+                <td colspan="5">
+                    <span style="color:var(--text-muted); margin-right:6px;">B</span>
+                    Programme / Logistics
+                    <span class="phase-hint">&middot; D14 &rarr; D28 &middot; 2 items</span>
+                </td>
+            </tr>
+            <tr class="severity-high">
+                <td class="menlo">R-029</td>
+                <td>FAT visit visa lead time (EU supplier)</td>
+                <td class="menlo">LOG / PROG</td>
+                <td><span class="badge badge-partial">&#9679; REVIEW</span></td>
+                <td><div class="count-bar"><div class="track"><div class="fill" style="width:65%;"></div></div><span class="num">65</span></div></td>
+            </tr>
+            <tr class="severity-closed">
+                <td class="menlo">R-007</td>
+                <td>Sub-contractor insurance certificate</td>
+                <td class="menlo">CON / LEG</td>
+                <td><span class="badge badge-pass">&#10003; CLOSED</span></td>
+                <td><div class="count-bar"><div class="track"><div class="fill" style="width:40%;"></div></div><span class="num">40</span></div></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="xref">&rarr; Sec 14.7 Risk Heat-map &middot; Sec 14.8 Mitigation Log</div>
+
+    <div class="pg-footer">
+        <span class="dc">ASR-SAM-DMP-001 &middot; Rev C03 &middot; ISSUED &middot; 2026-05-14</span>
+        <span class="ctx">Sec 4 &middot; Risk Register</span>
+        <span class="pg-num">p. 07</span>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5 — DELIVERABLES & KPIs
+     ============================================================ -->
+<section id="sec5" class="page">
+
+    <div class="h2-row">
+        <div class="h2-bar" style="background:var(--secondary);"></div>
+        <h2 style="border:none; padding:0;">5. Deliverables &amp; KPIs</h2>
+        <span class="h2-ar">المخرجات ومؤشرات الأداء</span>
+        <span class="h2-chip">1.4 &middot; 25 &middot; E3</span>
+    </div>
+
+    <p style="font-size:0.55rem; color:var(--text-muted); margin-bottom:8px;">
+        RIBA stage-grouped deliverable register with approval status.
+        KPI snapshot reflects current programme position.
+    </p>
+
+    <div class="banner">
+        <b class="banner-title">5.1 KPI Snapshot</b>
+        <span class="banner-hint">period: 2026-05-01 &rarr; 2026-05-14 &middot; programme position</span>
+    </div>
+
+    <div class="figure">
+        <div class="figure-frame">
+            <canvas id="chartBar" width="480" height="220"></canvas>
+        </div>
+        <div class="figure-caption">Deliverables by RIBA Stage &middot; approved vs. in-review vs. open</div>
+    </div>
+
+    <div class="two-column">
+        <h3>5.2 Key Metrics</h3>
+        <p><b>Submission cadence:</b> <span class="menlo">&ge;12</span> drawings per week (target: 10). Current 4-week average: <span class="menlo">13.3</span>.</p>
+        <p><b>Review turnaround:</b> PMC average <span class="menlo">4.2</span> working days (SLA: 5). CG average <span class="menlo">6.1</span> days (SLA: 7).</p>
+        <p><b>Clash detection:</b> <span class="menlo">&le;3</span> hard clashes per model release (target: 5). Last release: <span class="menlo">1</span>.</p>
+        <p><b>NCR resolution:</b> <span class="menlo">&ge;85%</span> closed within 14 days (target: 80%). Current: <span class="menlo">91%</span>.</p>
+    </div>
+
+    <div class="pg-footer">
+        <span class="dc">ASR-SAM-DMP-001 &middot; Rev C03 &middot; ISSUED &middot; 2026-05-14</span>
+        <span class="ctx">Sec 5 &middot; Deliverables &amp; KPIs</span>
+        <span class="pg-num">p. 08</span>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6 — APPENDICES
+     ============================================================ -->
+<section id="sec6" class="page">
+
+    <div class="h2-row">
+        <div class="h2-bar"></div>
+        <h2 style="border:none; padding:0;">6. Appendices</h2>
+        <span class="h2-ar">الملاحق</span>
+        <span class="h2-chip">1.4 &middot; 31 &middot; F1</span>
+    </div>
+
+    <table>
+        <caption>Appendix Index &middot; <span class="ar-label">فهرس الملاحق</span></caption>
+        <thead>
+            <tr>
+                <th>Ref</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Pages</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="phase-banner">
+                <td colspan="4"><span style="color:var(--text-muted); margin-right:6px;">Q</span>Quality &middot; 4 items</td>
+            </tr>
+            <tr>
+                <td class="menlo">Appx Q1</td>
+                <td>QA/QC Plan (NRS Review gate included)</td>
+                <td><span class="badge badge-pass">&#10003; Approved</span></td>
+                <td class="menlo">12</td>
+            </tr>
+            <tr>
+                <td class="menlo">Appx Q2</td>
+                <td>FAT Protocol &amp; Checklist</td>
+                <td><span class="badge badge-partial">&#9679; Review</span></td>
+                <td class="menlo">8</td>
+            </tr>
+            <tr class="phase-banner">
+                <td colspan="4"><span style="color:var(--text-muted); margin-right:6px;">V</span>Visuals / Graphics &middot; 3 items</td>
+            </tr>
+            <tr>
+                <td class="menlo">Appx V1</td>
+                <td>Graphics Sub-contractor Briefing Pack</td>
+                <td><span class="badge badge-pass">&#10003; Issued</span></td>
+                <td class="menlo">21</td>
+            </tr>
+            <tr>
+                <td class="menlo">Appx V2</td>
+                <td>Wayfinding Strategy &amp; Icon Library</td>
+                <td><span class="badge badge-neutral">&ndash; Draft</span></td>
+                <td class="menlo">14</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note">
+        <div class="note-title">Companion Documents &middot; <span class="ar-label">الوثائق المرافقة</span></div>
+        <span class="menlo">SCOPE_REQUEST.md</span> &middot; <span class="menlo">DRAWING_REGISTER.xlsx</span> &middot;
+        <span class="menlo">NCR_LOG.xlsx</span> &middot; <span class="menlo">RFI_REGISTER.xlsx</span> &middot;
+        <span class="menlo">CLASH_REPORT_Rev14.pdf</span>
+    </div>
+
+    <div class="pg-footer">
+        <span class="dc">ASR-SAM-DMP-001 &middot; Rev C03 &middot; ISSUED &middot; 2026-05-14</span>
+        <span class="ctx">Sec 6 &middot; Appendices</span>
+        <span class="pg-num">p. 09</span>
+    </div>
+</section>
+
+<!-- ============================================================
+     CHART.JS SCRIPTS
+     ============================================================ -->
+<script>
+// Bar Chart — Deliverables by RIBA Stage
+new Chart(document.getElementById('chartBar'), {
+    type: 'bar',
+    data: {
+        labels: ['RIBA 1&2', 'RIBA 3', 'RIBA 4', 'RIBA 5', 'RIBA 6', 'RIBA 7'],
+        datasets: [
+            {
+                label: 'Approved',
+                data: [18, 42, 55, 38, 12, 8],
+                backgroundColor: '#15803D',
+                borderColor: '#15803D',
+                borderWidth: 1
+            },
+            {
+                label: 'In Review',
+                data: [4, 12, 18, 22, 8, 4],
+                backgroundColor: '#92400E',
+                borderColor: '#92400E',
+                borderWidth: 1
+            },
+            {
+                label: 'Open',
+                data: [2, 6, 10, 14, 6, 3],
+                backgroundColor: '#B91C1C',
+                borderColor: '#B91C1C',
+                borderWidth: 1
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: { font: { family: 'Inter', size: 10 }, boxWidth: 12 }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: { color: '#E2E8F0' },
+                ticks: { font: { family: 'Menlo', size: 9 } }
+            },
+            x: {
+                grid: { display: false },
+                ticks: { font: { family: 'Inter', size: 9 } }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
