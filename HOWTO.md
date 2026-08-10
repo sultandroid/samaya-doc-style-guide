@@ -88,6 +88,7 @@ EOF
 All canonical logos in `assets/logos/`. Reference by relative path:
 - `samaya-logo-trans.png` — Samaya (transparent, for light backgrounds)
 - `samaya-logo.png` — Samaya (for dark backgrounds)
+- `samaya-logo-light.png` — Samaya (light/opaque background, for factory docs & RFQ forms)
 - `moc-logo.png` — Ministry of Culture
 - `cg-logo-trans.png` — Consultant CG
 - `pmc-logo-trans.png` — PMC ACE
