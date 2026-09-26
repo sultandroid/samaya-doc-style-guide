@@ -1,8 +1,9 @@
 # Samaya Investment Company — Technical Office Document Style Guide
 
-**Version:** 1.0  
-**Date:** June 2026  
+**Version:** 1.1  
+**Date:** September 2026  
 **Status:** Approved  
+**Revision:** v1.1 adds §14 Document Structure Pattern, §15 Internal Data Prohibition, §16 Chart and Diagram Standards. The python-docx module moved §14 → §17; the Appendix is §18.  
 **Applicable to:** All .docx documents produced by Samaya Investment Technical Office
 
 ---
@@ -22,8 +23,11 @@
 11. [Bilingual Notes](#11-bilingual-notes)
 12. [Print Rules](#12-print-rules)
 13. [No AI Footprint](#13-no-ai-footprint)
-14. [Complete python-docx Styling Module](#14-complete-python-docx-styling-module)
-15. [Appendix: Quick Reference](#15-appendix-quick-reference)
+14. [Document Structure Pattern (for all Formal Plans)](#14-document-structure-pattern-for-all-formal-plans)
+15. [Internal Data Prohibition (Client-Facing Documents)](#15-internal-data-prohibition-client-facing-documents)
+16. [Chart and Diagram Standards (Engineering Schematic Style)](#16-chart-and-diagram-standards-engineering-schematic-style)
+17. [Complete python-docx Styling Module](#17-complete-python-docx-styling-module)
+18. [Appendix: Quick Reference](#18-appendix-quick-reference)
 
 ---
 
@@ -1262,6 +1266,8 @@ def add_numbered_item(doc, number, text, level=0):
 
 ---
 
+## 11. Bilingual Notes
+
 ### 11.3 Bilingual Table Headers
 
 For tables with bilingual content, duplicate the header in both languages:
@@ -1466,7 +1472,339 @@ The following are strictly prohibited in all Samaya Technical Office documents:
 
 ---
 
-## 14. Complete python-docx Styling Module
+## 14. Document Structure Pattern (for all Formal Plans)
+
+All Samaya Formal Plans follow a consistent structure to ensure CG/PMC reviewers can quickly navigate and approve. The structure is:
+
+```
+Page 1:   COVER
+           - Title, project, doc ref, revision, date
+           - Prepared by, Approved by
+           - Hero photo (if applicable)
+
+Page 2:   DOCUMENT CONTROL (Section 1.0)
+           - 1.1 Revision History (full Rev table)
+           - 1.2 Document Identification (project, doc number, type, rev, date, etc.)
+           - 1.3 QC Block (quality control checklist with status)
+           - 1.4 CG Disposition (required CG actions and acceptance)
+           - 1.5 Compliance Statement (style guide and source documents)
+
+Page 2B:  APPROVALS / SIGN-OFF (Section 1.6)
+           - Signature lines for 6 roles:
+             1. Prepared by (TOM)
+             2. Reviewed by (Construction Manager)
+             3. Reviewed by (BIM Manager)
+             4. Approved by (Project Director)
+             5. Acknowledged by (CG Project Manager)
+             6. Acknowledged by (Design Lead / NRS)
+           - Placed at the BEGINNING so reviewers sign before reading the technical content
+           - A second summary approvals table also appears at the end (Section N.0) after the technical content
+
+Page 3:   TABLE OF CONTENTS (Section 2.0)
+           - 11-15 numbered sections + 4-6 appendices
+           - Page numbers
+
+Page 4+:  TECHNICAL CONTENT (Sections 3.0 onwards)
+           - 3.0 Introduction
+           - 4.0+ Subject matter
+           - ...
+           - N.0 Approvals (sign-off page) — placed at the end of the technical content, BEFORE appendices
+           - Appendix A, B, C, D, ...
+
+Page 16:  APPROVALS / SIGN-OFF (last numbered section) — summary approvals
+           - Compact reference to the signatures collected at the front
+           - Lists approval status of each role
+
+Page 17+: APPENDICES
+           - A: Heritage Asset Location Plan
+           - B: Vibration Monitoring Certificates
+           - C: Heritage Consultant Appointment
+           - D: Historical / Architectural Record (if applicable)
+           - E: Replica Handling Procedure
+           - F: Showcase Installation Checklist
+```
+
+### 14.1 Rationale for This Structure
+
+- **Rev history at the start** lets CG see at a glance what changed since the last submission
+- **QC block** demonstrates that the document was reviewed before submission
+- **CG disposition** shows what CG action is required (approval, acceptance, etc.)
+- **Approvals at both the beginning AND end of the plan** — front approvals are signed when the reviewer agrees to the document; back approvals are a final summary reference
+- **Appendices after approvals** so they are referenced but don't interrupt the main approval flow
+- **Front sign-off** establishes a contract of accountability between preparer and reviewers before technical review begins
+- **Back summary approvals** provide a quick reference table for archival purposes
+
+### 14.2 Sample Document Structure Header Block
+
+```python
+def add_document_control_block(doc, project, doc_ref, revision, date,
+                                author, reviewer_1, reviewer_2, approver,
+                                distribution, source_documents):
+    """Add the standard Document Control block (Rev history, Doc ID, QC, CG Disposition)."""
+    # Section 1.0 - Document Control
+    doc.add_h2('1.0', 'DOCUMENT CONTROL')
+
+    # 1.1 Revision History (full table)
+    doc.add_h3('1.1', 'REVISION HISTORY')
+    doc.add_table(
+        ['REV', 'DATE', 'DESCRIPTION OF CHANGES', 'AUTHOR', 'APPROVED BY'],
+        rev_history_rows  # pass as argument
+    )
+
+    # 1.2 Document Identification
+    doc.add_h3('1.2', 'DOCUMENT IDENTIFICATION')
+    doc.add_table(
+        ['ITEM', 'DETAIL'],
+        [
+            ['Project', project],
+            ['Document Number', doc_ref],
+            ['Document Title', '...'],
+            ['Document Type', '...'],
+            ['Revision', revision],
+            ['Issue Date', date],
+            ['Prepared by', author],
+            ['Reviewed by', f'{reviewer_1}; {reviewer_2}'],
+            ['Approved by', approver],
+            ['Distribution', distribution],
+            ['Source Documents', source_documents],
+        ]
+    )
+
+    # 1.3 QC Block
+    doc.add_h3('1.3', 'QC BLOCK')
+    doc.add_table(
+        ['CHECK', 'STATUS', 'RESPONSIBLE', 'DATE'],
+        [
+            ['Frontmatter complete', 'Verified', 'Technical Office', '...'],
+            ['Section structure', 'Verified', 'Technical Office', '...'],
+            # ... 8-10 more rows
+        ]
+    )
+
+    # 1.4 CG Disposition
+    doc.add_h3('1.4', 'CG DISPOSITION')
+    doc.add_table(
+        ['DISPOSITION', 'CODE', 'STATUS', 'RESPONSE'],
+        [
+            ['Heritage Consultant Appointment', 'Required', 'Pending', '...'],
+            # ... 3-4 more rows
+        ]
+    )
+
+    # 1.5 Compliance Statement
+    doc.add_h3('1.5', 'COMPLIANCE STATEMENT')
+    doc.add_body(
+        f'Rev {revision} of this plan supersedes all previous revisions. The plan has been '
+        'prepared in accordance with the Samaya Technical Office Style Guide v1.0 and the '
+        'Samaya A4 Formal Plan conventions. All factual claims are traceable to approved '
+        'contract documents.'
+    )
+
+
+def add_approvals_page(doc, prepared_by, reviewer_1, reviewer_2, approver,
+                       ack_1, ack_2):
+    """Add the standard Approvals / Sign-off page (last numbered section)."""
+    doc.add_h2('N.0', 'APPROVALS')  # N = last section number
+    doc.add_table(
+        ['ROLE', 'NAME', 'SIGNATURE', 'DATE'],
+        [
+            ['Prepared by', prepared_by, '', '24 Jul 2026'],
+            ['Reviewed by', reviewer_1, '', '___'],
+            ['Reviewed by', reviewer_2, '', '___'],
+            ['Approved by', approver, '', '___'],
+            ['Acknowledged by', ack_1, '', '___'],
+            ['Acknowledged by', ack_2, '', '___'],
+        ]
+    )
+```
+
+---
+
+## 15. Internal Data Prohibition (Client-Facing Documents)
+
+**Rule:** Client-facing documents (submittals, plans, reports, letters, RFIs) must contain **zero internal data** of any kind. This is a hard rule with no exceptions.
+
+### 15.1 Prohibited Internal Data
+
+The following items must NEVER appear in a document sent to CG, PMC, MoC, or any external party:
+
+| Prohibited | Examples | Why |
+|-----------|----------|-----|
+| **AI agent names** | "Hermes", "Claude", "Codex", "Kimi", "Grok", "OpenCode", "Pi" | Client sees the AI label and loses trust in the engineering; we are the engineering team, not the AI |
+| **Database / system IDs** | Odoo task IDs, project IDs, ticket numbers, database references | These are internal to our project management; client has no context for them |
+| **Local file paths** | `~/hermes-memory/`, `03_Plans/`, `01_Registers/`, `/tmp/`, GitHub URLs | Internal repository structure is not part of the contract deliverable |
+| **Internal system references** | "cron job", "agent workspace", "skill", "script", "automation infrastructure" | Client does not need to know our internal tooling |
+| **Internal tracking notes** | "TODO", "TBC", "pending agent review" | These are working notes, not deliverables |
+| **Repo commit hashes / branch names** | `4cfb9f5`, `main`, `feature/heritage` | Version control is internal |
+| **OneDrive personal paths** | `/Volumes/MIcro/...`, `~/OneDrive-Personal/` | Internal backup paths have no meaning to client |
+
+### 15.2 Allowed in Client Documents
+
+| Allowed | Examples |
+|---------|----------|
+| Named engineers (with Eng. prefix) | "Eng. Mohamed Sultan Abbas", "Eng. Adel Darwish", "Dr. Waleed Salah" |
+| Generic roles | "Project Director", "BIM Manager", "Construction Manager" |
+| External firm names | "NRS (Nissen Richards Studio)", "Glasbau Hahn", "Studio ZNA" |
+| Contract document references | "Contract 0010003521", "ER R02", "SoW", "SBC 902", "MoM-14 (06-Jul-2026)" |
+| Approved submittal references | "SI-020 (01-Jul-2026)", "MOC-MUS-ASE-1K0-PL-0056" |
+| Date formats | ISO 8601 (YYYY-MM-DD) only |
+
+### 15.3 Author Field Standard
+
+In the Document Identification block and signature lines, use the standard format:
+
+```
+Prepared by:     <Eng. Name> (<Role Title>)
+Reviewed by:     <Eng. Name 1> (<Role 1>); <Eng. Name 2> (<Role 2>)
+Approved by:     <Eng. Name> (<Role Title>)
+Acknowledged by: <External Name> (<External Firm>)
+```
+
+**Never** use agent names, role-only (e.g. "Technical Office"), or initials in this field.
+
+### 15.4 Source References Standard
+
+When citing sources in client documents, use ONLY:
+
+1. **Contract documents:** Contract 0010003521, ER R02, SoW, specifications
+2. **Codes and standards:** SBC 902, NFPA 241, ASHRAE 90.1, etc.
+3. **Approved submittals:** SI-020, MOC-MUS-ASE-1K0-PL-0056, etc.
+4. **Meeting minutes:** MoM-14 (06-Jul-2026), etc.
+5. **Site instructions:** SI-020 dated 01-Jul-2026, etc.
+
+**Never** cite:
+- Internal repo files: "see 01_Registers/risk_register.md"
+- OneDrive paths: "~/OneDrive-SAMAYAINVESTMENT/..."
+- Version control: "commit 4cfb9f5"
+- AI agent outputs: "as analyzed by..."
+
+### 15.5 Exception: Internal Working Documents
+
+The following document types are EXEMPT from this rule because they are never sent to external parties:
+
+- Handoff logs
+- Agent compliance tracking
+- Project statistics files
+- Internal coordination notes
+- Compliance audit files
+- Agent workspace files
+
+These files may freely use agent names, Odoo IDs, and internal references.
+
+### 15.6 Enforcement
+
+- **Pre-commit hook** blocks binary files from being committed
+- **Linting pass** before each submittal must verify zero internal references
+- **CG/PMC/MoC submittal review** is the final gate; any internal reference is grounds for revision
+
+---
+
+## 16. Chart and Diagram Standards (Engineering Schematic Style)
+
+Charts in Samaya submittals use a flat, engineering-drawing aesthetic — NOT infographic, dashboard, or marketing styles. The goal is "looks like it came from an engineering CAD package, not a designer".
+
+### 16.1 Chart Palette (Mandatory)
+
+| Color | Hex | Usage |
+|-------|-----|-------|
+| Navy | `#0F172A` | Primary headings, top strips, severity bars, time badges |
+| Sky Blue | `#0284C7` | Phase color (Phase 2 Exclusion) |
+| Green | `#16A34A` | Pass / positive (L1 Minor) |
+| Red | `#B91C1C` | Critical / stop-work (L3 Serious, emergency) |
+| Brown | `#92400E` | High-priority phase (Phase 4 Protection), L2 Noticeable |
+| Gray | `#64748B` | Muted labels, secondary text |
+| Border | `#E2E8F0` | All hairlines, table borders |
+| Light | `#F8FAFC` | Page tint, alternating row backgrounds |
+| White | `#FFFFFF` | Box fill (most chart cells) |
+
+**No other colors.** No teal, no gold, no orange, no gradients.
+
+### 16.2 Chart Geometry Rules
+
+| Element | Rule |
+|---------|------|
+| Boxes | **Flat rectangles only** — no rounded corners, no FancyBboxPatch |
+| Corner radius | 0 (zero) — straight 90-degree corners only |
+| Border thickness | 0.5pt to 1.5pt depending on importance |
+| Box fill | White (primary) or light gray (`#F1F5F9`) for alternating rows |
+| Top strip | Navy bar at top of each main box, height 14-22pt |
+| Section headers | Navy bar across full chart width, height 36-50pt |
+| Connecting lines | Thin (0.5-1pt), straight or stepped right-angle; no curves |
+| Arrows | Thin lines with small filled triangle head, navy color |
+| Dash patterns | Only for "connection" or "association" — not for emphasis |
+
+### 16.3 Typography in Charts
+
+| Element | Font | Size | Weight |
+|---------|------|------|--------|
+| Chart title | Helvetica/Arial | 13-14pt | Bold, white on navy |
+| Subtitle | Helvetica/Arial | 9-10pt | Regular, gray |
+| Section header | Helvetica/Arial | 11-12pt | Bold, white on navy strip |
+| Body label | Helvetica/Arial | 8-9pt | Regular, navy |
+| Activity text | Helvetica/Arial | 8-9pt | Regular, navy |
+| Code / ID | Courier New | 6.5-7pt | Bold, white on color strip |
+| Caption / footer | Helvetica/Arial | 7-8pt | Italic, gray |
+
+### 16.4 Three Standard Chart Types
+
+**Type 1 — Workflow Diagram (Figure 1 style)**
+- 5 sequential phase boxes in a row, equal width
+- Each box has: top navy strip with phase number, title, 3-5 activities, phase name, output
+- Sequential arrows between phases
+- Emergency trigger box below in red
+- Timeline axis at bottom
+
+**Type 2 — Escalation Table (Figure 2 style)**
+- Pure table with 4 rows × 4-5 columns
+- Color-coded severity bar on left of each row
+- Color-coded time badge on right
+- Header row in navy
+- Alternating row backgrounds (`#FFFFFF` / `#F0FDF4` / `#FFFBEB`)
+
+**Type 3 — Site Plan / Asset Diagram (Figure 3 style)**
+- Site boundary outline
+- Building footprints (white fill, navy border)
+- Heritage assets as labeled boxes with color-coded borders
+- Compass rose (top right)
+- Scale bar (bottom right)
+- Dashed lines for connections / protection zones
+- Legend at bottom
+
+### 16.5 Anti-Patterns (Forbidden)
+
+| Anti-pattern | Why forbidden |
+|--------------|---------------|
+| Rounded corners > 2px | Looks like a designer mockup, not engineering |
+| Filled colors on non-title elements | Reduces readability and looks like marketing |
+| Gradients | Distracts from data |
+| Drop shadows | Adds visual noise |
+| Decorative icons | Not part of engineering schematics |
+| Curved arrows | Looks like infographic, not schematic |
+| Color outside the palette | Brand inconsistency |
+| Emoji in labels | Looks unprofessional |
+| Footer text without document ref | Loses traceability |
+| Caption without Figure number | Loses cross-referencing |
+
+### 16.6 Sample SVG Snippet (Workflow Box)
+
+```svg
+<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="200" height="120" fill="#FFFFFF" stroke="#0F172A" stroke-width="1"/>
+  <rect x="0" y="0" width="200" height="22" fill="#0F172A"/>
+  <text x="100" y="15" font-size="9" font-weight="700" fill="#FFFFFF" 
+        text-anchor="middle" font-family="Courier New, monospace">PHASE 1</text>
+  <text x="100" y="42" font-size="11" font-weight="700" fill="#0F172A" 
+        text-anchor="middle">ASSESSMENT</text>
+  <line x1="20" y1="54" x2="180" y2="54" stroke="#E2E8F0" stroke-width="0.5"/>
+  <text x="100" y="75" font-size="8" fill="#0F172A" text-anchor="middle">Asset survey</text>
+  <text x="100" y="90" font-size="8" fill="#0F172A" text-anchor="middle">Baseline monitoring</text>
+  <text x="100" y="105" font-size="7" fill="#64748B" text-anchor="middle" font-style="italic">Pre-construction</text>
+</svg>
+```
+
+---
+
+## 17. Complete python-docx Styling Module
 
 Below is a complete, importable module that bundles all Samaya styles together. Save this as `samaya_styles.py` in your project and import it to style any document.
 
@@ -2256,7 +2594,7 @@ class SamayaDocument:
 
 ---
 
-## 15. Appendix: Quick Reference
+## 18. Appendix: Quick Reference
 
 ### 15.1 Element Sizing Cheatsheet
 
