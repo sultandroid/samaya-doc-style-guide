@@ -254,13 +254,11 @@ The header contains a document information strip positioned at the top of every 
 
 ### 5.2 Footer
 
-The footer contains the document number, page number, and confidentiality notice.
+The footer carries the document number, the page number and the company name. **No confidentiality or property notice is used** (owner's instruction, 2026-10-11): the footer is the document number, the page number and the company name, and nothing else.
 
 ```
 +------------------------------------------------------------------+
 |  SAM-DOC-2024-001  |  Page 1 of 5  |  Samaya Investment Company |
-|------------------------------------------------------------------|
-|  This document is the property of Samaya Investment Company...   |
 +------------------------------------------------------------------+
 ```
 
@@ -355,7 +353,7 @@ def create_header(doc, project_name, doc_ref, doc_type, revision, date,
     add_bottom_border_to_paragraph(p, color='CBD5E1', size=4)
 
 
-def create_footer(doc, doc_number, confidential_note=True):
+def create_footer(doc, doc_number):
     """Create the standard Samaya footer."""
     section = doc.sections[0]
     footer = section.footer
@@ -415,21 +413,6 @@ def create_footer(doc, doc_number, confidential_note=True):
     tab2.set(qn('w:pos'), '11340')
     tabs.append(tab2)
     pPr.append(tabs)
-
-    # Optional confidentiality line
-    if confidential_note:
-        p2 = footer.add_paragraph()
-        p2.paragraph_format.space_before = Pt(0)
-        p2.paragraph_format.space_after = Pt(0)
-        run = p2.add_run(
-            'This document is the property of Samaya Investment Company. '
-            'Unauthorised reproduction or distribution is prohibited.'
-        )
-        run.font.name = 'Calibri'
-        run.font.size = Pt(7)
-        run.font.color.rgb = SamayaColors.MEDIUM_GRAY
-        run.italic = True
-        p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
 def _add_field(paragraph, field_code):
@@ -2020,7 +2003,7 @@ def create_header(doc, project_name, doc_ref, doc_type, revision, date,
     _add_bottom_border(p, color='CBD5E1', size=4)
 
 
-def create_footer(doc, doc_number, confidential=True):
+def create_footer(doc, doc_number):
     """Create standard footer with doc number, page X of Y, company name."""
     section = doc.sections[0]
     footer = section.footer
@@ -2069,19 +2052,8 @@ def create_footer(doc, doc_number, confidential=True):
         tabs.append(tab)
     pPr.append(tabs)
 
-    if confidential:
-        p2 = footer.add_paragraph()
-        p2.paragraph_format.space_before = Pt(0)
-        p2.paragraph_format.space_after = Pt(0)
-        run = p2.add_run(
-            'This document is the property of Samaya Investment Company. '
-            'Unauthorised reproduction or distribution is prohibited.'
-        )
-        run.font.name = 'Calibri'
-        run.font.size = Pt(7)
-        run.font.color.rgb = SamayaColors.MEDIUM_GRAY
-        run.italic = True
-        p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    # The confidentiality line was removed by the owner's instruction (2026-10-11) and must not be
+    # reinstated. The `confidential` argument is accepted and ignored so callers keep working.
 
 
 # ============================================================
@@ -2550,7 +2522,7 @@ class SamayaDocument:
                           revision, date, logo_path)
 
         if doc_number:
-            create_footer(self.doc, doc_number, confidential=True)
+            create_footer(self.doc, doc_number)
 
     def add_title(self, text):
         return add_title(self.doc, text)
