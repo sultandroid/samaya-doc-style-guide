@@ -294,17 +294,9 @@ class SamayaDoc:
         _set_font(run, size=8, color=SamayaColors.MEDIUM_GRAY)
 
         _set_tab_stops(p)
-
-        if confidential:
-            p2 = footer.add_paragraph()
-            p2.paragraph_format.space_before = Pt(0)
-            p2.paragraph_format.space_after = Pt(0)
-            run = p2.add_run(
-                'This document is the property of Samaya Investment Company. '
-                'Unauthorised reproduction or distribution is prohibited.'
-            )
-            _set_font(run, size=7, italic=True, color=SamayaColors.MEDIUM_GRAY)
-            p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        # The confidentiality line was removed by the owner's instruction (2026-10-11) and must not
+        # be reinstated. The footer carries the document number, the page number and the company
+        # name only. The `confidential` argument is accepted and ignored so callers keep working.
 
     # ── Heading styles ────────────────────────────────────────
 
