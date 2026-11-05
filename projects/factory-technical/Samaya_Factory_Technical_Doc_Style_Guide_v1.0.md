@@ -135,6 +135,10 @@ Appendices     software output (separate document number if issued from the soft
 Rules for calc notes:
 
 0. Analysis only. No cost, saving or "where we can reduce" content in a structural calculation note (owner, 6 Nov 2026). Report savings separately.
+0a. No "ASSUMED", "to be confirmed" or "open items" wording. The note goes to the consultant for approval: state the design values plainly in the design basis; the consultant asks if he wants more.
+0b. Tables are never split across pages (each row keeps with the next).
+0c. Analysis pictures are captured from the analysis software itself (Robot screen captures, 4096 px, white margin trimmed), not redrawn.
+0d. Every element is analysed in the software, doors and gates included (with their jambs, stays, hinges and feet), not only by hand tables.
 
 1. Every check row shows demand, capacity, ratio and OK / FAILS. Ratio <= 1.00 or FS >= 1.0 passes.
 2. Inputs that are not confirmed are marked ASSUMED and repeated under open items.
