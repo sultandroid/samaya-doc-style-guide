@@ -129,12 +129,12 @@ Front matter   Revision history table (rev, date, change); contents (2 levels)
 3..n  Checks         one section per element group (members, cladding, foundations / ballast,
                      anchors, doors ...): method line, then a result table with Ratio and Result
 n+1  Summary         members table, deflection, stability, conclusions (numbered, one line each)
-n+2  Where we can reduce   owner rule: every note lists what can be cut to save cost, with the
-                     new ratio or FS and the saving; nothing is cut without the owner's OK
 Appendices     software output (separate document number if issued from the software)
 ```
 
 Rules for calc notes:
+
+0. Analysis only. No cost, saving or "where we can reduce" content in a structural calculation note (owner, 6 Nov 2026). Report savings separately.
 
 1. Every check row shows demand, capacity, ratio and OK / FAILS. Ratio <= 1.00 or FS >= 1.0 passes.
 2. Inputs that are not confirmed are marked ASSUMED and repeated under open items.
