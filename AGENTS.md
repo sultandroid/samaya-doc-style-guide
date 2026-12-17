@@ -1,10 +1,12 @@
 # Samaya Document Style Guide — Agent Instructions
 
+For technical documents, costing and profile booklets issued by Samaya Factory, use the [Samaya Factory style guide](https://github.com/sultandroid/samaya-factory-doc-style-guide).
+
 > Applies to all AI agents (Hermes, Kimi, Codex, Claude, pi) working on this repo.
 
 ## Purpose
 
-This repo is the **canonical source of truth** for all Samaya document formatting. Every project repo (`aseer-museum-pm`, `samaya-profile`, etc.) references this repo for its style guide. Do not duplicate style rules in project repos — reference the path here.
+This repo is the **canonical source of truth** for Samaya Investment document formatting. Every project repo (`aseer-museum-pm`, `samaya-profile`, etc.) references this repo for its style guide. Do not duplicate style rules in project repos — reference the path here.
 
 ## Structure
 

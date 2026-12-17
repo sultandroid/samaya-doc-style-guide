@@ -1,5 +1,7 @@
 # Samaya Document Style Guide — How to Use
 
+For technical documents, costing and profile booklets issued by Samaya Factory, use the [Samaya Factory style guide](https://github.com/sultandroid/samaya-factory-doc-style-guide).
+
 > **نظام موحد لإنتاج الوثائق الهندسية** — Every project repo inherits its style from here.
 
 ## Architecture
@@ -15,8 +17,7 @@ samaya-doc-style-guide/          ← هذا الريبو (canonical source)
 │
 ├── projects/                    ← Per-project overrides
 │   ├── aseer-museum/            ← Aseer Regional Museum
-│   ├── zamzam-museum/           ← Zamzam Museum
-│   └── factory-profile/         ← Samaya Factory Profile
+│   └── zamzam-museum/           ← Zamzam Museum
 │
 ├── assets/logos/                ← Canonical logos (Samaya + clients)
 └── templates/                   ← Starter files
@@ -66,7 +67,6 @@ Each project folder has:
 | Management deck (HTML→PDF) | `general/html-deck/` | — |
 | RFI / TQ letter (HTML→PDF) | `general/rfi/` | `RFI_TEMPLATE.html` |
 | CV submittal pack | `general/cv/` | — |
-| Factory profile booklet | `projects/factory-profile/` | — |
 
 ## How to add a new project
 
@@ -88,7 +88,7 @@ EOF
 All canonical logos in `assets/logos/`. Reference by relative path:
 - `samaya-logo-trans.png` — Samaya (transparent, for light backgrounds)
 - `samaya-logo.png` — Samaya (for dark backgrounds)
-- `samaya-logo-light.png` — Samaya (light/opaque background, for factory docs & RFQ forms)
+- `samaya-logo-light.png` — Samaya (light/opaque background)
 - `moc-logo.png` — Ministry of Culture
 - `cg-logo-trans.png` — Consultant CG
 - `pmc-logo-trans.png` — PMC ACE

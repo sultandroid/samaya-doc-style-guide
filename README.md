@@ -1,10 +1,11 @@
 # Samaya Document Style Guide
 
+For technical documents, costing and profile booklets issued by Samaya Factory, use the [Samaya Factory style guide](https://github.com/sultandroid/samaya-factory-doc-style-guide).
+
 > نظام موحد لإنتاج الوثائق الهندسية — Unified document production system for Samaya Investment Technical Office
 
 **Repository:** `github.com/sultandroid/samaya-doc-style-guide`  
 **Hosted at:** `samaya-factory.com/style-guide/`  
-**Last Updated:** 2026-08-01
 
 ---
 
@@ -24,9 +25,7 @@ samaya-doc-style-guide/
 │
 ├── projects/                   # Per-project templates & customisations
 │   ├── aseer-museum/           # Aseer Regional Museum — project-specific overrides
-│   ├── zamzam-museum/          # Zamzam Museum — project-specific overrides
-│   ├── factory-profile/        # Samaya Factory Profile — booklet design system
-│   └── factory-costing/        # Samaya Factory Costing & Pricing — commercial docs (BOQ/pricing/RFQ)
+│   └── zamzam-museum/          # Zamzam Museum — project-specific overrides
 │
 ├── assets/
 │   ├── logos/                  # Samaya + client logos (PNG/SVG)
@@ -62,8 +61,6 @@ Read `AGENTS.md` first. It defines how agents should use this repo.
 | Engineering Deck Style Guide | HTML → PDF | Tender/management decks, executive presentations |
 | RFI Style Guide | HTML → PDF | Formal TQ/RFI letters to consultant |
 | CV Pack Style Guide | HTML → PDF | Key Personnel CV submittal packages |
-| Factory Profile DESIGN.md | HTML → PDF | Samaya Factory Profile booklet (A4 landscape) |
-| Factory Costing & Pricing | Excel/DOCX | BOQ tables, pricing workbooks, supplier comparison, RFQ forms |
 
 <!-- CHARTS-AND-PRINT -->
 ## Charts & Print — shared layer (mandatory)
