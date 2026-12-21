@@ -25,7 +25,8 @@ samaya-doc-style-guide/
 │
 ├── projects/                   # Per-project templates & customisations
 │   ├── aseer-museum/           # Aseer Regional Museum — project-specific overrides
-│   └── zamzam-museum/          # Zamzam Museum — project-specific overrides
+│   ├── zamzam-museum/          # Zamzam Museum — project-specific overrides
+│   └── rcrc-exhibition/        # RCRC Exhibition (Riyadh: From Memory to Vision) — overrides
 │
 ├── assets/
 │   ├── logos/                  # Samaya + client logos (PNG/SVG)

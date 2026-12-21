@@ -17,7 +17,8 @@ samaya-doc-style-guide/          ← هذا الريبو (canonical source)
 │
 ├── projects/                    ← Per-project overrides
 │   ├── aseer-museum/            ← Aseer Regional Museum
-│   └── zamzam-museum/           ← Zamzam Museum
+│   ├── zamzam-museum/           ← Zamzam Museum
+│   └── rcrc-exhibition/         ← RCRC Exhibition (Riyadh: From Memory to Vision)
 │
 ├── assets/logos/                ← Canonical logos (Samaya + clients)
 └── templates/                   ← Starter files
@@ -93,5 +94,5 @@ All canonical logos in `assets/logos/`. Reference by relative path:
 - `cg-logo-trans.png` — Consultant CG
 - `pmc-logo-trans.png` — PMC ACE
 - `nrs-logo-trans.png` — NRS
-- `rcrc-logo.svg` — RCRC
-- `bma-logo.svg` — BMA
+- `rcrc-logo.png` — RCRC, Royal Commission for Riyadh City (900×196, opaque white — light backgrounds only)
+- `bma-logo.png` — BMA, Boris Micka Associates (900×72, opaque white — light backgrounds only)
